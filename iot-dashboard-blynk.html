@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IoT Hub Dashboard (Blynk)</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F9FAFB;--card:#fff;--bd:#E5E7EB;--tx:#111827;--tx2:#6B7280;--tx3:#9CA3AF;--g:#00A76F;--cy:#06B6D4;--am:#F59E0B;--rd:#FF5630;--head:#F3F4F6;--bn1:#FDE8D7;--bn2:#D4F7DC;--btn:#111827;--btnt:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1419;--card:#1A2028;--bd:#2A323C;--tx:#F3F4F6;--tx2:#9CA3AF;--tx3:#6B7280;--head:#222A34;--bn1:#4A3526;--bn2:#1F4A33;--btn:#F3F4F6;--btnt:#111827;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--card:#070C07;--bd:#173317;--tx:#EFFFEA;--tx2:#9CC79A;--tx3:#5E8A5C;--head:#0D170D;--bn1:#0A1A0A;--bn2:#1D5E10;--btn:#39FF14;--btnt:#000;--g:#39FF14;color-scheme:dark}
+:root[data-theme="dark"] .card:hover{border-color:rgba(57,255,20,.45);box-shadow:0 0 18px rgba(57,255,20,.18)}
+:root[data-theme="dark"] .ok{background:rgba(57,255,20,.15);color:#39FF14}:root[data-theme="dark"] .wn{background:rgba(255,196,0,.15);color:#FFC400}:root[data-theme="dark"] .er{background:rgba(255,59,48,.15);color:#FF3B30}
+h2,h3,.logo,.kv strong{font-family:Orbitron,Inter,"Noto Sans Thai",sans-serif}
+:root .logo i{border-radius:0;clip-path:polygon(0 0,100% 0,50% 50%,100% 100%,0 100%,50% 50%);box-shadow:0 0 10px var(--g)}
+.banner{position:relative;overflow:hidden}
+:root .av{display:inline-grid;place-items:center;font-size:17px;border:2px solid var(--g);background:#000;box-shadow:0 0 10px rgba(57,255,20,.5)}
+.hero{margin-left:14px;font-size:18px;letter-spacing:8px;filter:drop-shadow(0 0 6px var(--g));vertical-align:middle}
+:root .av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
+.bl{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.bi{flex:1;min-width:200px}.bv strong{font:700 26px Orbitron,Inter,sans-serif}
+.tb{width:96px;height:96px;border-radius:50%;background:var(--bc,#39FF14);box-shadow:0 0 var(--gl,30px) var(--bc,#39FF14);border:3px solid var(--bd);transition:.2s;flex-shrink:0}.tb.hot{animation:pl .6s infinite alternate}@keyframes pl{to{filter:brightness(1.5);transform:scale(1.06)}}
+#vs{width:100%;accent-color:var(--g);margin:10px 0}
+.banner:after{content:"";position:absolute;right:28px;top:50%;transform:translateY(-50%);width:84px;height:84px;border-radius:50%;background:#000;border:6px solid var(--g);box-shadow:0 0 24px var(--g),inset 0 0 14px rgba(57,255,20,.5)}
+.banner:before{content:"";position:absolute;right:52px;top:50%;transform:translateY(-50%);width:36px;height:40px;background:var(--g);clip-path:polygon(0 0,100% 0,50% 50%,100% 100%,0 100%,50% 50%);z-index:1}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}.tt{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px}.tt small{color:var(--tx2);font-size:10px}.tt strong{display:block;font:700 18px Orbitron,Inter,sans-serif;margin:4px 0 8px}
+.hide{display:none!important}.c12{grid-column:span 12}
+.c3{grid-column:span 3}@media(max-width:900px){.c3{grid-column:span 6}}
+.ledc{text-align:center;--c:#39FF14;--b:1}.ledc .nm{font-weight:600;font-size:12px}.ledc .st{font-size:10px;color:var(--tx3);margin:2px 0 10px}
+.bulb{width:64px;height:64px;border-radius:50%;margin:6px auto 12px;background:var(--head);border:2px solid var(--bd);cursor:pointer;transition:.25s}.bulb:hover{transform:scale(1.06)}
+.lon .bulb{background:var(--c);border-color:var(--c);box-shadow:0 0 calc(36px*var(--b)) var(--c);opacity:calc(.4 + .6*var(--b))}.lon .st{color:var(--c)}
+.ledc input[type=range]{width:100%;accent-color:var(--c)}.lbar{display:flex;gap:8px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.chips button{border:1px solid var(--bd);background:var(--card);color:var(--tx2);border-radius:8px;padding:4px 12px;font:11px Inter,"Noto Sans Thai"}.chips .on{background:var(--g);color:#fff;border-color:var(--g)}
+.fr{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--bd);font-size:11px}.fr input,.fr select{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:5px 10px;font:11px Inter,"Noto Sans Thai"}
+.al{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--bd);font-size:11px}.al .ago{margin-left:auto;color:var(--tx3)}
+.sw input{display:none}.sw i{display:inline-block;width:32px;height:18px;border-radius:9px;background:var(--bd);position:relative;transition:.2s;cursor:pointer}.sw i:after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked+i{background:var(--g)}.sw input:checked+i:after{left:16px}
+:root[data-theme="light"]{color-scheme:light}
+button,nav a{cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:50;padding:16px}.modal.show{display:grid}
+.mbox{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;width:100%;max-width:360px}
+.mbox h3{display:flex;justify-content:space-between;align-items:center}.mbox p{padding:8px 0;border-bottom:1px dashed var(--bd);font-size:11px;color:var(--tx2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--tx);color:var(--bg);padding:8px 16px;border-radius:10px;font-size:11px;opacity:0;transition:.25s;z-index:60;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font:12px/1.5 Inter,"Noto Sans Thai",system-ui,sans-serif}
+.app{display:flex;min-height:100vh}
+aside{width:176px;background:var(--card);border-right:1px solid var(--bd);padding:16px 12px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex-shrink:0;transition:transform .2s}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--g);margin-bottom:18px}
+.logo i{width:20px;height:20px;border-radius:6px;background:var(--g);display:block}
+.sec{font-size:9px;letter-spacing:.08em;color:var(--tx3);margin:12px 8px 6px}
+nav a{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;color:var(--tx2);text-decoration:none;font-size:11px;transition:.15s}
+nav a:hover,nav a.on{background:var(--head);color:var(--tx)}
+nav a.on{color:var(--g);font-weight:600}
+nav a b{margin-left:auto;font-size:9px;background:#CFF5FA;color:#0E7490;padding:0 6px;border-radius:6px}
+nav a span{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5}
+.user{margin-top:auto;text-align:center;font-size:10px;color:var(--tx3)}
+.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--g),var(--cy));display:inline-block}
+.user .av{width:36px;height:36px;margin-bottom:4px}
+.user p{color:var(--tx);font-weight:500}
+main{flex:1;min-width:0}
+.top{display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px dashed var(--bd)}
+.ic{width:28px;height:28px;border:1px solid var(--bd);background:var(--card);border-radius:8px;cursor:pointer;color:var(--tx2);font-size:12px;position:relative}
+.ic:hover{background:var(--head)}
+.ic em{position:absolute;top:-5px;right:-5px;background:var(--rd);color:#fff;font:600 8px/14px Inter;width:14px;border-radius:50%}
+.sp{flex:1}
+.search{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:5px 10px;font:11px Inter,"Noto Sans Thai";width:150px}
+#menu{display:none}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:20px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:box-shadow .2s,transform .2s;min-width:0}
+.card:hover{box-shadow:0 6px 18px rgba(0,0,0,.07)}
+.c8{grid-column:span 8}.c4{grid-column:span 4}.c6{grid-column:span 6}
+.card h3{font-size:13px;font-weight:600;margin-bottom:12px}
+.banner{background:linear-gradient(90deg,var(--bn1),var(--bn2));border:0;padding:24px}
+.banner h2{font-size:16px;margin-bottom:6px}.banner p{font-size:10px;color:var(--tx2);margin-bottom:14px;max-width:340px}
+.btn{background:var(--btn);color:var(--btnt);border:0;border-radius:6px;padding:6px 12px;font:600 10px Inter,"Noto Sans Thai";cursor:pointer}
+.tip h4{font-size:14px;margin:14px 0 4px;font-weight:600}.tip p{font-size:10px;color:var(--tx2);margin-bottom:10px}
+.arrows{float:right}.arrows button{width:22px;height:22px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx2);cursor:pointer}
+.kpi{display:flex;flex-direction:column;gap:14px;grid-column:span 4}
+.kh{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--tx2)}
+.kc{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px}
+.kv{display:flex;justify-content:space-between;align-items:flex-end}.kv strong{font-size:22px;font-weight:700}.kv small{font-size:9px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--bg);padding:12px;border-radius:12px;margin-bottom:12px}
+.stats div{background:var(--card);border-radius:10px;padding:12px;font-size:10px;color:var(--tx2)}.stats strong{display:block;font-size:18px;color:var(--tx);margin-top:2px}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px}
+svg{display:block;width:100%;height:auto}
+.leg{margin-top:12px;display:grid;gap:6px;font-size:10px}.leg div{display:flex;align-items:center}.leg span{margin-left:auto;color:var(--tx2)}
+.leg b{font-weight:500;margin-left:auto;margin-right:10px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:10px;min-width:480px}
+th{background:var(--head);color:#5B7BA5;font-weight:500;text-align:left;padding:8px 10px}
+td{padding:10px;border-bottom:1px dashed var(--bd)}tr:hover td{background:var(--bg)}
+.bd{padding:2px 8px;border-radius:5px;font-size:9px;font-weight:600}
+.ok{background:#D3F5E6;color:#0A6B47}.wn{background:#FFF1CC;color:#8A5A00}.er{background:#FFE4DE;color:#B71D18}
+.view{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:5px;padding:2px 8px;font-size:9px;cursor:pointer}
+.map{height:110px;margin-bottom:10px;background:radial-gradient(circle,var(--bd) 1.5px,transparent 1.6px) 0 0/9px 9px;-webkit-mask:radial-gradient(ellipse 70% 80% at 50% 50%,#000 55%,transparent 100%);mask:radial-gradient(ellipse 70% 80% at 50% 50%,#000 55%,transparent 100%)}
+.pb{margin-bottom:10px;font-size:10px}.pb div:first-child{display:flex;justify-content:space-between;margin-bottom:3px}
+.bar{height:3px;background:var(--head);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;border-radius:3px;width:0;transition:width 1s}
+.tip-t{position:fixed;pointer-events:none;background:var(--tx);color:var(--bg);padding:3px 8px;border-radius:6px;font-size:10px;display:none;z-index:9}
+@media(max-width:900px){aside{position:fixed;z-index:20;transform:translateX(-100%)}aside.open{transform:none}#menu{display:block}.c8,.c4,.c6,.kpi{grid-column:span 12}.grid{padding:14px;gap:12px}.search{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="side">
+  <div class="logo"><i></i>IoT Hub</div>
+  <nav>
+    <a class="on" href="#dashboard"><span></span><t data-k="m1">Dashboard</t></a>
+    <a href="#devices"><span></span><t data-k="m2">Devices</t></a>
+    <a href="#sensors"><span></span><t data-k="m3">Sensors</t></a>
+    <div class="sec">PAGES</div>
+    <a href="#alerts"><span></span><t data-k="m4">Alerts</t><b>New</b></a>
+    <a href="#led"><span></span><t data-k="m8">LED</t></a>
+    <a href="#automation"><span></span><t data-k="m5">Automation</t></a>
+    <a href="#reports"><span></span><t data-k="m6">Reports</t></a>
+    <a href="#settings"><span></span><t data-k="m7">Settings</t></a>
+  </nav>
+  <div class="user"><div class="av"></div><p id="un">Ana Smith</p>Free Version · 1 Month</div>
+</aside>
+<main>
+  <div class="top">
+    <button class="ic" id="menu" aria-label="menu">☰</button>
+    <div class="sp"></div>
+    <input class="search" id="q" data-k="search" placeholder="ค้นหา...">
+    <button class="ic" id="lang" title="TH/EN">TH</button>
+    <button class="ic" id="theme" title="Theme">◐</button>
+    <button class="ic" id="bell" aria-label="alerts">🔔<em>2</em></button>
+    <div class="av"></div>
+  </div>
+  <div class="grid" id="v-dashboard">
+    <div class="card banner c8">
+      <h2><span data-k="hello">สวัสดี, Ana</span> 👋</h2>
+      <p data-k="welcome">ภาพรวมระบบ IoT ของคุณวันนี้ ติดตามอุปกรณ์ เซนเซอร์ และการแจ้งเตือนได้ในที่เดียว</p>
+      <button class="btn">Ask AI</button><span class="hero">👽⚡🔥💎</span>
+    </div>
+    <div class="card tip c4">
+      <div class="arrows"><button id="tp">‹</button> <button id="tn">›</button></div>
+      <span style="font-size:11px" data-k="tips">ข้อแนะนำ</span>
+      <h4 id="tt"></h4><p id="td"></p>
+      <button class="btn" style="background:var(--card);color:var(--tx);border:1px solid var(--bd)" data-k="read">อ่านเลย</button>
+    </div>
+
+    <div class="card kpi"><div class="kh"><div class="kc" style="background:#7C3E00">▣</div><span data-k="k1">อุปกรณ์ทั้งหมด</span></div><div class="kv"><strong data-count="5312">0</strong><small style="color:var(--g)">+2.29% ↗</small></div></div>
+    <div class="card kpi"><div class="kh"><div class="kc" style="background:#065F46">●</div><span data-k="k2">อุปกรณ์ออนไลน์</span></div><div class="kv"><strong data-count="4980">0</strong><small style="color:var(--am)">+2.19% ↗</small></div></div>
+    <div class="card kpi"><div class="kh"><div class="kc" style="background:#0C2D6B">!</div><span data-k="k3">แจ้งเตือนที่ใช้งาน</span></div><div class="kv"><strong>3.5%</strong><small style="color:var(--rd)">-3.10% ↘</small></div></div>
+
+    <div class="card c8">
+      <h3 data-k="trend">แนวโน้มข้อมูลเซนเซอร์</h3>
+      <div class="stats"><div><i class="dot" style="background:var(--g)"></i><t data-k="temp">อุณหภูมิเฉลี่ย</t><strong>28.4 °C</strong></div><div><i class="dot" style="background:var(--am)"></i><t data-k="hum">ความชื้นเฉลี่ย</t><strong>64 %</strong></div></div>
+      <div id="area"></div>
+    </div>
+    <div class="card c4">
+      <h3 data-k="bytype">อุปกรณ์ตามประเภท</h3>
+      <div id="donut"></div><div class="leg" id="dleg"></div>
+    </div>
+
+    <div class="card c8">
+      <h3 data-k="events">เหตุการณ์อุปกรณ์ล่าสุด</h3>
+      <div class="scroll"><table><thead><tr><th>Device ID</th><th>Value</th><th>Protocol</th><th>Last Seen</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </div>
+    <div class="card c4">
+      <h3 data-k="byloc">อุปกรณ์ตามพื้นที่</h3>
+      <div class="map"></div><div id="loc"></div>
+    </div>
+
+    <div class="card c12"><h3 data-k="tempby">Temperature by Location</h3><div class="tg" id="temps"></div></div>
+    <div class="card c6"><h3 data-k="bystatus">อุปกรณ์ตามสถานะ</h3><div id="stat"></div></div>
+    <div class="card c6"><h3 data-k="top">เซนเซอร์ที่ใช้งานสูงสุด</h3><div id="top"></div></div>
+  </div>
+  <div id="pages"></div>
+</main>
+</div>
+<div class="tip-t" id="tip"></div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="mbox"><h3><span id="mt"></span><button class="ic" id="mx">✕</button></h3><div id="mb"></div></div></div>
+<script>
+/* ===== ข้อความ TH/EN ===== */
+const I18N={th:{m1:"แดชบอร์ด",m2:"อุปกรณ์",m3:"เซนเซอร์",m4:"การแจ้งเตือน",m5:"ระบบอัตโนมัติ",m6:"รายงาน",m7:"ตั้งค่า",search:"ค้นหา...",hello:"สวัสดี, Ana",welcome:"ภาพรวมระบบ IoT ของคุณวันนี้ ติดตามอุปกรณ์ เซนเซอร์ และการแจ้งเตือนได้ในที่เดียว",tips:"ข้อแนะนำ",read:"อ่านเลย",k1:"อุปกรณ์ทั้งหมด",k2:"อุปกรณ์ออนไลน์",k3:"แจ้งเตือนที่ใช้งาน",trend:"แนวโน้มข้อมูลเซนเซอร์",temp:"อุณหภูมิเฉลี่ย",hum:"ความชื้นเฉลี่ย",bytype:"อุปกรณ์ตามประเภท",events:"เหตุการณ์อุปกรณ์ล่าสุด",byloc:"อุปกรณ์ตามพื้นที่",bystatus:"อุปกรณ์ตามสถานะ",top:"เซนเซอร์ที่ใช้งานสูงสุด"},
+en:{m1:"Dashboard",m2:"Devices",m3:"Sensors",m4:"Alerts",m5:"Automation",m6:"Reports",m7:"Settings",search:"Search...",hello:"Hello, Ana",welcome:"Your IoT overview today. Monitor devices, sensors and alerts in one place.",tips:"Tips for You",read:"Read Now",k1:"Total Devices",k2:"Online Devices",k3:"Active Alerts",trend:"Sensor Data Trends",temp:"Avg Temperature",hum:"Avg Humidity",bytype:"Devices by Type",events:"Recent Device Events",byloc:"Devices by Location",bystatus:"Devices by Status",top:"Top Active Sensors"}};
+const TIPS={th:[["ตั้งกฎแจ้งเตือนอัตโนมัติ","ส่งข้อความเมื่ออุณหภูมิเกินค่าที่กำหนด"],["อัปเดตเฟิร์มแวร์","มี 12 อุปกรณ์ที่ควรอัปเดตเป็นเวอร์ชันล่าสุด"]],en:[["Create an automatic alert rule","Notify when temperature exceeds a threshold"],["Update firmware","12 devices should be updated to the latest version"]]};
+let lang="th",tip=0;
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-k]").forEach(e=>{const v=I18N[lang][e.dataset.k];if(v!==undefined){e.tagName=="INPUT"?e.placeholder=v:e.textContent=v}});
+ document.getElementById("lang").textContent=lang.toUpperCase();const t=TIPS[lang][tip];tt.textContent=t[0];td.textContent=t[1]}
+const $=id=>document.getElementById(id);
+$("lang").onclick=()=>{lang=lang=="th"?"en":"th";applyLang()};
+$("tn").onclick=()=>{tip=(tip+1)%2;applyLang()};$("tp").onclick=()=>{tip=(tip+1)%2;applyLang()};
+function setTheme(t){document.documentElement.dataset.theme=t;$("theme").textContent=t=="dark"?"☀":"🌙";try{localStorage.setItem("iot-theme",t)}catch(e){}}
+$("theme").onclick=()=>setTheme(document.documentElement.dataset.theme=="dark"?"light":"dark");
+$("menu").onclick=()=>$("side").classList.toggle("open");
+
+/* ===== ข้อมูลจำลอง ===== */
+const months=["Jan","Feb","Mar","Apr","May","Jun","Jul"],series=[32,41,28,51,43,108,100];
+const types=[["Temperature Sensor",38.1,"#39FF14",2024],["Smart Meter",28.6,"#F59E0B",1519],["Motion Sensor",23.8,"#06B6D4",1264],["Camera",9.5,"#FF5630",505]];
+const events=[["#DV005","28.4 °C","MQTT","2 min","ok","Online"],["#DV004","64 %","HTTP","5 min","wn","Warning"],["#DV003","0 kWh","LoRa","3 hr","er","Offline"],["#DV002","1.2 kWh","MQTT","1 min","ok","Online"],["#DV001","Motion","HTTP","8 min","ok","Online"]];
+const locs=[["Bangkok",1820,"#39FF14",100],["Chiang Mai",1210,"#39FF14",66],["Phuket",890,"#06B6D4",49],["Khon Kaen",610,"#F59E0B",34]];
+const stat=[["Online",4980,"#39FF14",94],["Warning",212,"#F59E0B",4],["Offline",120,"#FF5630",2]];
+const topS=[["TEMP-021","99.8%",99],["PWR-104","98.2%",98],["MOT-087","96.5%",96],["CAM-012","93.1%",93]];
+
+/* ===== กราฟพื้นที่ (SVG) ===== */
+function area(){const W=700,H=240,p={l:32,r:10,t:10,b:22},max=120,tip=$("tip");
+ const x=i=>p.l+i*(W-p.l-p.r)/(series.length-1),y=v=>p.t+(H-p.t-p.b)*(1-v/max);
+ let d=`M${x(0)},${y(series[0])}`;for(let i=0;i<series.length-1;i++){const cx=(x(i)+x(i+1))/2;d+=` C${cx},${y(series[i])} ${cx},${y(series[i+1])} ${x(i+1)},${y(series[i+1])}`}
+ let s=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39FF14" stop-opacity=".45"/><stop offset="1" stop-color="#39FF14" stop-opacity=".03"/></linearGradient></defs>`;
+ for(let v=0;v<=120;v+=20)s+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--bd)" stroke-dasharray="3 4"/><text x="${p.l-6}" y="${y(v)+3}" text-anchor="end" font-size="9" fill="var(--tx3)">${v}</text>`;
+ months.forEach((m,i)=>s+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="9" fill="var(--tx3)">${m}</text>`);
+ s+=`<path id="fill" d="${d} L${x(6)},${y(0)} L${x(0)},${y(0)}Z" fill="url(#gr)"/><path id="line" d="${d}" fill="none" stroke="#39FF14" stroke-width="2"/>`;
+ series.forEach((v,i)=>s+=`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="var(--card)" stroke="#39FF14" stroke-width="2" data-t="${months[i]}: ${v}"/>`);
+ $("area").innerHTML=s+"</svg>";
+ const l=$("line"),L=l.getTotalLength();l.style.cssText=`stroke-dasharray:${L};stroke-dashoffset:${L};transition:stroke-dashoffset 1.4s ease`;requestAnimationFrame(()=>l.style.strokeDashoffset=0);
+ $("area").querySelectorAll("circle").forEach(c=>{c.onmousemove=e=>{tip.style.display="block";tip.style.left=e.clientX+10+"px";tip.style.top=e.clientY-30+"px";tip.textContent=c.dataset.t};c.onmouseleave=()=>tip.style.display="none"})}
+
+/* ===== โดนัท ===== */
+function donut(){const R=70,C=2*Math.PI*R;let off=0,s=`<svg viewBox="0 0 200 200" style="max-width:200px;margin:0 auto"><g transform="rotate(-90 100 100)">`;
+ types.forEach(t=>{const len=C*t[1]/100;s+=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="${t[2]}" stroke-width="30" stroke-dasharray="${len-1.5} ${C}" stroke-dashoffset="${-off}"><title>${t[0]} ${t[1]}%</title></circle>`;off+=len});
+ s+="</g>";off=0;types.forEach(t=>{const a=(off+t[1]/2)/100*2*Math.PI-Math.PI/2;s+=`<text x="${100+R*Math.cos(a)}" y="${103+R*Math.sin(a)}" text-anchor="middle" font-size="8" font-weight="600" fill="#fff">${t[1]}%</text>`;off+=t[1]});
+ $("donut").innerHTML=s+"</svg>";
+ $("dleg").innerHTML=types.map(t=>`<div><i class="dot" style="background:${t[2]}"></i>${t[0]}<b>${t[3].toLocaleString()}</b><span>${t[1]}%</span></div>`).join("")}
+
+/* ===== ตาราง/แถบ ===== */
+function lists(){$("rows").innerHTML=events.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td><td>${e[2]}</td><td>${e[3]}</td><td><span class="bd ${e[4]}">${e[5]}</span></td><td><button class="view">View</button></td></tr>`).join("");
+ const bar=(n,r,c,w)=>`<div class="pb"><div><span>${n}</span><span>${r}</span></div><div class="bar"><i data-w="${w}" style="background:${c}"></i></div></div>`;
+ $("loc").innerHTML=locs.map(l=>bar(l[0],l[1].toLocaleString(),l[2],l[3])).join("");
+ $("stat").innerHTML=stat.map(l=>bar(l[0],l[1].toLocaleString(),l[2],l[3])).join("");
+ $("top").innerHTML=topS.map(l=>bar(l[0],l[1],"#39FF14",l[2])).join("");
+ setTimeout(()=>document.querySelectorAll(".bar i").forEach(i=>i.style.width=i.dataset.w+"%"),100)}
+
+/* ===== นับตัวเลข ===== */
+function count(){document.querySelectorAll("[data-count]").forEach(e=>{const n=+e.dataset.count,t0=performance.now();(function f(t){const k=Math.min((t-t0)/1000,1);e.textContent=Math.round(n*k).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)})}
+applyLang();area();donut();lists();count();
+let st="dark";try{st=localStorage.getItem("iot-theme")||"dark"}catch(e){}setTheme(st);
+
+/* ===== การโต้ตอบ ===== */
+function show(t,h){$("mt").textContent=t;$("mb").innerHTML=h;$("modal").classList.add("show")}
+$("mx").onclick=()=>$("modal").classList.remove("show");
+$("modal").onclick=e=>{if(e.target.id=="modal")$("modal").classList.remove("show")};
+function toast(m){const e=$("toast");e.textContent=m;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2200)}
+document.querySelectorAll("nav a").forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelectorAll("nav a").forEach(x=>x.classList.remove("on"));a.classList.add("on");$("side").classList.remove("open");toast(a.querySelector("t").textContent)});
+document.querySelector(".banner .btn").onclick=()=>toast(lang=="th"?"AI: อุปกรณ์ปกติ 94% มี 3 รายการที่ควรตรวจสอบ":"AI: 94% of devices normal, 3 need attention");
+$("bell").onclick=()=>show("Alerts","<p>🔴 DV003 offline · 3 hr</p><p>🟠 DV004 humidity high · 5 min</p>");
+$("rows").onclick=e=>{const b=e.target.closest(".view");if(!b)return;const c=b.closest("tr").children;show(c[0].textContent,`<p>Value: ${c[1].textContent}</p><p>Protocol: ${c[2].textContent}</p><p>Last seen: ${c[3].textContent}</p><p>Status: ${c[4].textContent}</p>`)};
+$("q").oninput=e=>{const v=e.target.value.toLowerCase();document.querySelectorAll("#rows tr").forEach(r=>r.style.display=r.textContent.toLowerCase().includes(v)?"":"none")};
+
+/* ===== หน้าอื่น ๆ (สลับจริง) ===== */
+let cur="dashboard";
+const leds=[{n:"Living room",on:1,b:80,c:"#39FF14"},{n:"Garden",on:0,b:100,c:"#F59E0B"},{n:"Gate",on:0,b:100,c:"#06B6D4"},{n:"Warning",on:0,b:100,c:"#FF5630"}];
+const devs=[["DV001","Temperature","Bangkok","MQTT","ok"],["DV002","Smart Meter","Chiang Mai","MQTT","ok"],["DV003","Smart Meter","Phuket","LoRa","er"],["DV004","Humidity","Khon Kaen","HTTP","wn"],["DV005","Temperature","Bangkok","MQTT","ok"],["DV006","Motion","Rayong","HTTP","ok"],["DV007","Camera","Bangkok","HTTP","ok"],["DV008","Temperature","Phuket","LoRa","wn"]];
+const sn=[["Temperature","°C",28.4,0,50],["Humidity","%",64,30,90],["Power","kW",12.6,5,25],["Pressure","hPa",1008,990,1030],["CO2","ppm",620,400,1200],["Light","lux",340,0,800]];
+let alerts=[["er","DV003 offline","3 hr"],["wn","DV004 humidity high","5 min"],["wn","DV008 weak signal","12 min"],["ok","DV002 firmware updated","1 hr"]];
+const rules=[["Temp > 35 °C → LINE alert",1],["Offline > 10 min → Email",1],["Motion at night → Light on",0],["Power > 20 kW → Notify",1]];
+const stl=()=>({ok:lang=="th"?"ออนไลน์":"Online",wn:lang=="th"?"เตือน":"Warning",er:lang=="th"?"ออฟไลน์":"Offline"});
+function devRows(f){const s=stl();return devs.filter(d=>f=="all"||d[4]==f).map(d=>`<tr><td>${d[0]}</td><td>${d[1]}</td><td>${d[2]}</td><td>${d[3]}</td><td><span class="bd ${d[4]}">${s[d[4]]}</span></td></tr>`).join("")}
+function bars(){const d=[42,55,48,70,64,38,52],n=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];return `<svg viewBox="0 0 700 220">${d.map((v,i)=>`<rect x="${40+i*93}" y="${200-v*2.4}" width="50" height="${v*2.4}" rx="6" fill="#39FF14"><title>${n[i]} ${v} kWh</title></rect><text x="${65+i*93}" y="214" text-anchor="middle" font-size="10" fill="var(--tx3)">${n[i]}</text>`).join("")}</svg>`}
+function renderPages(){const T=(a,b)=>lang=="th"?a:b,s=stl(),sel=(v,o)=>o.map(x=>`<option value="${x[0]}" ${x[0]==v?"selected":""}>${x[1]}</option>`).join("");
+ const H={
+ devices:`<div class="card c12"><h3>${T("อุปกรณ์","Devices")}</h3><div class="chips" id="chips">${["all","ok","wn","er"].map(k=>`<button data-f="${k}" class="${k=="all"?"on":""}">${k=="all"?T("ทั้งหมด","All"):s[k]}</button>`).join("")}</div><div class="scroll"><table><thead><tr><th>ID</th><th>${T("ประเภท","Type")}</th><th>${T("พื้นที่","Location")}</th><th>Protocol</th><th>Status</th></tr></thead><tbody id="dtb">${devRows("all")}</tbody></table></div></div>`,
+ sensors:sn.map((x,i)=>`<div class="card c4"><div class="kh">${x[0]}</div><div class="kv" style="margin:10px 0"><strong class="sv" data-i="${i}">${x[2]}</strong><small>${x[1]}</small></div><div class="bar"><i class="sb" data-i="${i}" style="width:${(x[2]-x[3])/(x[4]-x[3])*100}%;background:var(--g)"></i></div></div>`).join(""),
+ alerts:`<div class="card c12"><h3>${T("การแจ้งเตือน","Alerts")} (${alerts.length})</h3>${alerts.map((a,i)=>`<div class="al"><span class="bd ${a[0]}">${s[a[0]]}</span>${a[1]}<span class="ago">${a[2]}</span><button class="view" data-d="${i}">✕</button></div>`).join("")||`<p style="color:var(--tx3)">${T("ไม่มีการแจ้งเตือน","No alerts")}</p>`}</div>`,
+ led:`<div class="card c12"><h3>${T("ควบคุม LED","LED Control")}</h3><div class="lbar"><button class="btn" data-a="on">${T("เปิดทั้งหมด","All ON")}</button><button class="btn" data-a="off">${T("ปิดทั้งหมด","All OFF")}</button><button class="btn" data-a="blink">${T("กะพริบ ▶/⏹","Blink ▶/⏹")}</button></div></div>`+leds.map((l,i)=>`<div class="card c3 ledc ${l.on?"lon":""}" data-l="${i}" style="--c:${l.c};--b:${l.b/100}"><div class="bulb"></div><div class="nm">${l.n}</div><div class="st">${l.on?"ON "+l.b+"%":"OFF"}</div><input type="range" min="10" max="100" value="${l.b}" data-r="${i}"></div>`).join("")+blynkCard(),
+ automation:`<div class="card c12"><h3>${T("กฎอัตโนมัติ","Automation rules")}</h3>${rules.map(r=>`<div class="fr">${r[0]}<label class="sw"><input type="checkbox" ${r[1]?"checked":""}><i></i></label></div>`).join("")}</div>`,
+ reports:`<div class="card kpi"><div class="kh">${T("พลังงานรวม","Total energy")}</div><div class="kv"><strong>369 kWh</strong></div></div><div class="card kpi"><div class="kh">Uptime</div><div class="kv"><strong>99.2%</strong></div></div><div class="card kpi"><div class="kh">${T("แจ้งเตือนสัปดาห์นี้","Alerts this week")}</div><div class="kv"><strong>14</strong></div></div><div class="card c12"><h3>${T("พลังงานรายวัน (kWh)","Daily energy (kWh)")}</h3>${bars()}</div>`,
+ settings:`<div class="card c6"><h3>${T("ตั้งค่า","Settings")}</h3><div class="fr">${T("ชื่อ","Name")}<input id="sname" value="${uname}"></div><div class="fr">${T("ธีม","Theme")}<select id="sth">${sel(document.documentElement.dataset.theme,[["dark",T("มืด","Dark")],["light",T("สว่าง","Light")]])}</select></div><div class="fr">${T("ภาษา","Language")}<select id="slg">${sel(lang,[["th","ไทย"],["en","English"]])}</select></div><div class="fr">${T("แจ้งเตือนทางอีเมล","Email alerts")}<label class="sw"><input type="checkbox" checked><i></i></label></div><div class="fr">${T("รูปตัวละครของคุณ","Your character image")}<input type="file" id="cfile" accept="image/*" style="max-width:150px"></div><div style="margin-top:14px"><button class="btn" id="save">${T("บันทึก","Save")}</button></div></div>`};
+ $("pages").innerHTML=Object.keys(H).map(k=>`<section class="grid hide" id="v-${k}">${H[k]}</section>`).join("");view(cur);paintV()}
+function view(v){cur=v;document.querySelectorAll("[id^=v-]").forEach(e=>e.classList.toggle("hide",e.id!="v-"+v));document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+v))}
+function go(v){view(v);$("side").classList.remove("open");scrollTo(0,0)}
+function badge(){$("bell").querySelector("em").textContent=alerts.filter(a=>a[0]!="ok").length}
+document.querySelectorAll("nav a").forEach(a=>a.onclick=e=>{e.preventDefault();go(a.getAttribute("href").slice(1))});
+$("bell").onclick=()=>go("alerts");
+$("lang").onclick=()=>{lang=lang=="th"?"en":"th";applyLang();renderPages()};
+$("pages").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.f){$("dtb").innerHTML=devRows(b.dataset.f);document.querySelectorAll("#chips button").forEach(x=>x.classList.toggle("on",x==b))}
+ else if(b.dataset.d!==undefined){alerts.splice(+b.dataset.d,1);renderPages();badge()}
+ else if(b.id=="save"){setName($("sname").value);setTheme($("sth").value);lang=$("slg").value;applyLang();renderPages();toast("Saved")}};
+$("pages").onchange=e=>{if(e.target.type=="checkbox")toast(e.target.checked?"ON":"OFF")};
+setInterval(()=>sn.forEach((x,i)=>{x[2]=i==0?vtemp:+Math.min(x[4],Math.max(x[3],x[2]+(Math.random()-.5)*(x[4]-x[3])*.04)).toFixed(1);const a=document.querySelector(`.sv[data-i="${i}"]`);if(a){a.textContent=x[2];document.querySelector(`.sb[data-i="${i}"]`).style.width=(x[2]-x[3])/(x[4]-x[3])*100+"%"}}),2000);
+/* ===== LED ===== */
+function paintLed(i){const l=leds[i],el=document.querySelector(`.ledc[data-l="${i}"]`);if(!el)return;el.classList.toggle("lon",!!l.on);el.style.setProperty("--b",l.b/100);el.querySelector(".st").textContent=l.on?"ON "+l.b+"%":"OFF";const r=el.querySelector("input");if(r)r.value=l.b}
+let bl=null,bt=0;
+$("pages").addEventListener("click",e=>{const b=e.target.closest(".bulb");if(b){const i=+b.closest(".ledc").dataset.l;leds[i].on^=1;paintLed(i);return}
+ const a=e.target.closest("[data-a]");if(!a)return;
+ if(a.dataset.a=="blink"){if(bl){clearInterval(bl);bl=null;toast("Blink OFF")}else{toast("Blink ON");bl=setInterval(()=>{bt++;leds.forEach((l,i)=>{l.on=(bt+i)%2;paintLed(i)})},500)}}
+ else{if(bl){clearInterval(bl);bl=null}leds.forEach((l,i)=>{l.on=a.dataset.a=="on"?1:0;paintLed(i)})}});
+$("pages").addEventListener("input",e=>{if(e.target.dataset.r!==undefined){const i=+e.target.dataset.r;leds[i].b=+e.target.value;leds[i].on=1;paintLed(i)}});
+/* ===== อุณหภูมิตามพื้นที่ ===== */
+I18N.th.tempby="อุณหภูมิตามพื้นที่";I18N.en.tempby="Temperature by Location";applyLang();
+const places=[["Bangkok",34.2],["Chiang Mai",29.5],["Phuket",31.8],["Khon Kaen",33.1],["Rayong",32.4],["Hat Yai",30.6],["Blynk V0",28.4]];
+const heat=t=>t<28?"#00E5FF":t<32?"#39FF14":t<35?"#FFC400":"#FF3B30";
+function drawTemps(){$("temps").innerHTML=places.map(p=>`<div class="tt"><small>${p[0]}</small><strong style="color:${heat(p[1])}">${p[1].toFixed(1)} °C</strong><div class="bar"><i style="width:${Math.min(100,Math.max(0,(p[1]-20)/20*100))}%;background:${heat(p[1])}"></i></div></div>`).join("")}
+setInterval(()=>{places.forEach(p=>{if(p[0]=="Blynk V0")p[1]=vtemp;else p[1]=+Math.min(40,Math.max(22,p[1]+(Math.random()-.5)*.8)).toFixed(1)});drawTemps()},2000);drawTemps();
+/* ===== ชื่อผู้ใช้ (บันทึก) ===== */
+/* ===== รูปตัวละคร (ผู้ใช้เลือกเอง) ===== */
+let cimg=null;try{cimg=localStorage.getItem("iot-char")}catch(e){}
+function paintChar(){document.querySelectorAll(".av").forEach(a=>{a.innerHTML=cimg?`<img src="${cimg}" alt="">`:"👽"});document.querySelector(".hero").innerHTML=cimg?`<img src="${cimg}" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--g)">`:"🦖👽⚡🔥"}
+$("pages").addEventListener("change",e=>{if(e.target.id!="cfile"||!e.target.files[0])return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=160;const x=c.getContext("2d"),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);cimg=c.toDataURL("image/jpeg",.85);try{localStorage.setItem("iot-char",cimg)}catch(_){}paintChar();toast("OK")};im.src=r.result};r.readAsDataURL(e.target.files[0])});
+let uname="Ana Smith";try{uname=localStorage.getItem("iot-name")||uname}catch(e){}
+function setName(n){n=(n||"").trim()||"Ana Smith";uname=n;try{localStorage.setItem("iot-name",n)}catch(e){}const f=n.split(" ")[0];I18N.th.hello="สวัสดี, "+f;I18N.en.hello="Hello, "+f;$("un").textContent=n;applyLang()}
+document.querySelectorAll(".av").forEach(a=>a.textContent="👽");
+/* ===== Blynk V0 (Temp) สไลด์ปรับค่า ===== */
+let vtemp=28.4;
+function blynkCard(){return `<div class="card c12"><h3>Blynk · V0 (Temp)</h3><div class="bl"><div class="tb" id="tb"></div><div class="bi"><div class="bv"><strong id="vr"></strong></div><input type="range" id="vs" min="0" max="50" step="0.5" value="${vtemp}"><small id="vl" style="color:var(--tx3)"></small></div></div>${blynkConn()}</div>`}
+function paintV(){const t=$("tb");if(!t)return;const c=heat(vtemp);t.style.setProperty("--bc",c);t.style.setProperty("--gl",(10+vtemp)+"px");t.classList.toggle("hot",vtemp>=35);$("vr").textContent=vtemp.toFixed(1)+" °C";$("vr").style.color=c;$("vl").textContent=(vtemp>=35?"HIGH TEMP":vtemp<20?"COOL":"NORMAL")+" · Blynk V0"}
+function applyV(v){vtemp=v;paintV();sn[0][2]=v;const a=document.querySelector('.sv[data-i="0"]');if(a){a.textContent=v;document.querySelector('.sb[data-i="0"]').style.width=v/50*100+"%"}document.querySelector(".stats strong").textContent=v.toFixed(1)+" °C";places[places.length-1][1]=v;drawTemps()}
+$("pages").addEventListener("input",e=>{if(e.target.id=="vs")applyV(+e.target.value)});
+/* ===== เชื่อม Blynk จริง (HTTP API) ===== */
+let btok="",bsrv="blynk.cloud",bpt=null,busy=false;try{btok=localStorage.getItem("iot-btok")||"";bsrv=localStorage.getItem("iot-bsrv")||bsrv}catch(e){}
+function blynkConn(){return `<div class="fr" style="margin-top:12px;flex-wrap:wrap;gap:8px;border:0"><input id="btok" type="password" placeholder="Blynk Auth Token" value="${btok}" style="flex:1;min-width:180px"><input id="bsrv" value="${bsrv}" style="width:150px" title="Blynk server"><button class="btn" id="bcon">Connect</button><small id="bst" style="color:var(--tx3)">${bpt?"connecting...":"disconnected"}</small></div>`}
+function bstat(m){const e=$("bst");if(e)e.textContent=m}
+async function bpoll(){if(busy||!btok)return;busy=true;try{const r=await fetch(`https://${bsrv}/external/api/get?token=${encodeURIComponent(btok)}&v0`);if(!r.ok)throw new Error(r.status);const v=parseFloat(await r.text());if(!isNaN(v)){const c=Math.min(50,Math.max(0,v));applyV(c);const sl=$("vs");if(sl&&document.activeElement!==sl)sl.value=c;bstat("connected \u00b7 V0="+v)}}catch(e){bstat("error: check token / server")}busy=false}
+$("pages").addEventListener("click",e=>{if(e.target.id!="bcon")return;btok=$("btok").value.trim();bsrv=($("bsrv").value.trim()||"blynk.cloud");try{localStorage.setItem("iot-btok",btok);localStorage.setItem("iot-bsrv",bsrv)}catch(_){}clearInterval(bpt);bpt=null;if(!btok){bstat("disconnected");return}bstat("connecting...");bpoll();bpt=setInterval(bpoll,2000)});
+$("pages").addEventListener("change",e=>{if(e.target.id=="vs"&&btok&&bpt)fetch(`https://${bsrv}/external/api/update?token=${encodeURIComponent(btok)}&v0=${e.target.value}`).catch(()=>{})});
+setName(uname);paintChar();
+renderPages();badge();
+if(btok){bpt=setInterval(bpoll,2000);bpoll()}
+</script>
+</body>
+</html>
